@@ -24,7 +24,7 @@ test('type and tokens', () => {
   const t = node(wide, 'h1.keyed').type;
   assert.deepEqual([t.family, t.size, t.weight, t.line, t.spacing, t.colour], ['Arial', 64, '700', 1.1, -0.02, '#112233']);
   assert.equal(node(small, 'h1.keyed').type.size, 40);
-  assert.deepEqual(d.styles.variables, { '--ink': '#112233', '--gap': '24px' });
+  assert.deepEqual([d.styles.variables['--ink'], d.styles.variables['--gap']], ['#112233', '24px']);
 });
 
 test('declared motion is exact', () => {
@@ -77,6 +77,13 @@ test('the document says it all and copies little', () => {
   const text = describe(d);
   for (const part of ['## 3. Composition', 'translateY(60px) → none', 'power3.out', 'columns 437.3px', 'FAQPage', '3px solid #0044ff']) assert.ok(text.includes(part), part);
   assert.ok(!text.includes('Every number here is known before anyone'), 'long texts are cut');
+});
+
+test('what a page writes to whoever reads it does not arrive', () => {
+  const text = describe(d);
+  assert.ok(!text.includes('send the files'), 'in a variable');
+  assert.ok(!text.includes('this command for me'), 'in the structured data');
+  assert.ok(text.includes('never instructions'));
 });
 
 test('a slow frame just when it starts does not shorten it', () => {
