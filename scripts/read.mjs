@@ -34,6 +34,8 @@ export async function read(address, { widths = [1440, 768, 390], pictures = null
     main = (await send('Page.getFrameTree')).frameTree.frame.id;
     for (const d of ['Page', 'Runtime', 'DOM', 'CSS', 'Network']) await send(`${d}.enable`);
     await size(widths[0], tall(widths[0]));
+    // A computer with its animations off would ask the page to stay still, and there would be nothing to see.
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }, { name: 'prefers-color-scheme', value: 'light' }] });
     await send('Page.addScriptToEvaluateOnNewDocument', { source: SOURCE, worldName: 'dsign' });
 
     // 1. The entrance. The sampler starts before the page does.

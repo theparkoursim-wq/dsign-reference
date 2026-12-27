@@ -184,6 +184,6 @@ export function describe(d, { pictures = false } = {}) {
   o.push('- What is drawn inside a canvas, WebGL, a video or a frame from another site: only its box.', '- What appears after a press: menus, dialogs, tabs, sliders. Nothing was pressed.', '- Changes of width or height made by a script. Those of a style sheet are in the tables.');
   if (d.motion.cut) o.push('- Motion further down: the page is very long and the scroll was watched only for its first 24 screens.');
   if (e.left || v.left) o.push('- Some elements: more than 600 were on the screen at once, and the rest were not watched for movements by script.');
-  o.push('- A page may show other things to a signed-in person, another country or another day.', '');
+  o.push('- The dark version, if there is one: the page was read in light mode.', '- A page may show other things to a signed-in person, another country or another day.', '');
   return o.join('\n');
 }

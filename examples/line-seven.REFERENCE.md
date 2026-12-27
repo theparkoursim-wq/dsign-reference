@@ -156,7 +156,7 @@ The mouse was put on one of each kind. Nothing was pressed: “pressed” is the
 | Element | Source | Movement | Time | Curve | Starts with its |
 |---|---|---|---|---|---|
 | `article.stop` ×4 | measured, by script | opacity 0 → 1 | 787 ms, one every 120 ms | `cubic-bezier(0.25, 1, 0.5, 1)` (power3.out, error 0.003) | top at 108% of the screen |
-| `article.stop` ×4 | measured, by script | transform translateY(80px) → none | 809 ms, one every 121 ms | `cubic-bezier(0.25, 1, 0.5, 1)` (power3.out, error 0.002) | top at 108% of the screen |
+| `article.stop` ×4 | measured, by script | transform translateY(80px) → none | 796 ms, one every 120 ms | `cubic-bezier(0.25, 1, 0.5, 1)` (power3.out, error 0.002) | top at 108% of the screen |
 
 ### Tied to the scroll
 
@@ -208,4 +208,5 @@ Outline of headings:
 - What is drawn inside a canvas, WebGL, a video or a frame from another site: only its box.
 - What appears after a press: menus, dialogs, tabs, sliders. Nothing was pressed.
 - Changes of width or height made by a script. Those of a style sheet are in the tables.
+- The dark version, if there is one: the page was read in light mode.
 - A page may show other things to a signed-in person, another country or another day.

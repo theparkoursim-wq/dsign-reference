@@ -148,12 +148,14 @@ export function movement(prop, points) {
   const line = read.map(([t, p]) => [t - t0, (p[lead] - first[lead]) / all]);
   // The movement began somewhere between the last frame at rest and the first that moved, and may
   // have ended up to a frame away from the last one seen. Those two are found together with the curve.
-  const gap = Math.min(line[1][0], 120);
+  // On a busy computer that wait can be long, so it is searched in steps of at most 8 ms.
+  const gap = line[1][0];
+  const steps = Math.min(40, Math.max(4, Math.ceil(gap / 8)));
   const whole = line.at(-1)[0];
   let best = { error: Infinity };
   for (const [name, css, f] of CURVES) {
-    for (let a = 0; a <= 4; a++) {
-      const late = (gap * a) / 4;
+    for (let a = 0; a <= steps; a++) {
+      const late = (gap * a) / steps;
       for (const more of [0, -8, 8, -16]) {
         const time = whole - late + more;
         const error = Math.sqrt(line.reduce((sum, [t, y]) => sum + (f(Math.min(1, Math.max(0, (t - late) / time))) - y) ** 2, 0) / line.length);

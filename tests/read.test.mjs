@@ -38,9 +38,9 @@ test('declared motion is exact', () => {
 
 test('motion by script when it loads: 50 px in 700 ms, power2.out', () => {
   const m = d.motion.entrance.measured.find((x) => x.name === 'nav');
-  assert.deepEqual([m.from, m.to], ['translateX(-50px)', 'none']);
+  assert.deepEqual([m?.from, m?.to], ['translateX(-50px)', 'none'], JSON.stringify([d.motion.entrance.slowest, d.motion.entrance.measured]));
   near(m.duration, 700, 25, 'duration');
-  assert.equal(m.curve.name, 'power2.out');
+  assert.equal(m.curve?.name, 'power2.out', JSON.stringify(m));
 });
 
 test('motion by script when it comes into view: three cards, 60 px in 600 ms, 100 ms apart, power3.out', () => {
@@ -77,6 +77,14 @@ test('the document says it all and copies little', () => {
   const text = describe(d);
   for (const part of ['## 3. Composition', 'translateY(60px) → none', 'power3.out', 'columns 437.3px', 'FAQPage', '3px solid #0044ff']) assert.ok(text.includes(part), part);
   assert.ok(!text.includes('Every number here is known before anyone'), 'long texts are cut');
+});
+
+test('a slow frame just when it starts does not shorten it', () => {
+  const f = CURVES.find((c) => c[0] === 'power2.out')[2];
+  const at = [0, 210, 226, 242, 300, 316, 380, 420, 460, 520, 600, 680, 716];
+  const m = movement('transform', at.map((t) => [t, 0, `matrix(1, 0, 0, 1, ${-50 * (1 - f(Math.min(1, Math.max(0, (t - 16) / 700))))}, 0)`, 0.5]));
+  assert.equal(m.curve?.name, 'power2.out');
+  near(m.duration, 700, 25, 'duration');
 });
 
 test('every curve is recognised from its own samples', () => {
