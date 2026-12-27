@@ -40,7 +40,7 @@ Without Claude: `node scripts/read.mjs https://example.com`. It needs Node 22 an
 A browser can list the animations made with CSS. It can't list those that a library like GSAP makes by writing a value on every frame. So this one looks at the page on every frame, from before it loads until the end of the scroll, and works out **from where to where, how long, how far apart and with which curve**:
 
 ```
-article.stop ×4   translateY(80px) → none   796 ms, one every 120 ms   power3.out
+article.stop ×4   translateY(80px) → none   809 ms, one every 121 ms   power3.out
 div.train         none → translateX(1000px)   scroll 720 to 1440 px   linear
 ```
 

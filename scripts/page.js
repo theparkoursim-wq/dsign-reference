@@ -117,9 +117,17 @@
     }
   };
   // The time of the frame, which is the one that animations use. The clock runs late on a busy page.
+  // It is read when the frame is over: before that, the page may not have written its own yet, and
+  // the value of one frame would be told with the time of another.
+  const after = new MessageChannel();
   const tick = (now) => {
     if (!run) return;
-    const t = Math.max(0, now - run.began);
+    after.port2.postMessage([run.began, now]);
+    requestAnimationFrame(tick);
+  };
+  after.port1.onmessage = ({ data: [began, now] }) => {
+    if (run?.began !== began) return;
+    const t = Math.max(0, now - began);
     if (t - run.scanned > 200) {
       run.scanned = t;
       scan();
@@ -140,7 +148,6 @@
     if (run.frame) run.slowest = Math.max(run.slowest, t - run.frame);
     run.frame = t;
     run.y = y;
-    requestAnimationFrame(tick);
   };
   const start = (rootId) => {
     run = { began: performance.now(), root: rootId ? byId(rootId) : null, seen: new Map(), done: [], declared: new Map(), scanned: -1e3, slowest: 0, frame: 0, y: Math.round(scrollY) };

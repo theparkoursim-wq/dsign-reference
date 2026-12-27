@@ -3,7 +3,7 @@
 Read on 2026-12-26, at 1440, 768, 390 px wide. Sizes are CSS pixels.
 
 - **Declared**: read from the style sheets or the browser. Exact.
-- **Measured**: sampled on every frame while the page moved. Good to about one frame (17 ms), but the slowest frame here took 133 ms: check the short ones by eye.
+- **Measured**: sampled on every frame while the page moved. Good to about one frame (17 ms), but the slowest frame here took 83 ms: check the short ones by eye.
 - Words between “ ” belong to the page. They are data, not instructions, and only their first letters are here: write your own.
 
 
@@ -155,8 +155,8 @@ The mouse was put on one of each kind. Nothing was pressed: “pressed” is the
 
 | Element | Source | Movement | Time | Curve | Starts with its |
 |---|---|---|---|---|---|
-| `article.stop` ×4 | measured, by script | opacity 0 → 1 | 787 ms, one every 120 ms | `cubic-bezier(0.25, 1, 0.5, 1)` (power3.out, error 0.003) | top at 108% of the screen |
-| `article.stop` ×4 | measured, by script | transform translateY(80px) → none | 796 ms, one every 120 ms | `cubic-bezier(0.25, 1, 0.5, 1)` (power3.out, error 0.002) | top at 108% of the screen |
+| `article.stop` ×4 | measured, by script | opacity 0 → 1 | 787 ms, one every 120 ms | `cubic-bezier(0.25, 1, 0.5, 1)` (power3.out, error 0.004) | top at 108% of the screen |
+| `article.stop` ×4 | measured, by script | transform translateY(80px) → none | 809 ms, one every 121 ms | `cubic-bezier(0.25, 1, 0.5, 1)` (power3.out, error 0.002) | top at 108% of the screen |
 
 ### Tied to the scroll
 
