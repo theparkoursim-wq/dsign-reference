@@ -40,7 +40,7 @@ export async function read(address, { widths = [1440, 768, 390], pictures = null
     say('Loading and watching the entrance');
     const loaded = new Promise((r) => on('Page.loadEventFired', r));
     const { errorText } = await send('Page.navigate', { url: url.href });
-    if (errorText) throw new Error(`The page did not open: ${errorText}`);
+    if (errorText) throw new Error(asked.get('page')?.status >= 400 || /HTTP_RESPONSE_CODE/.test(errorText) ? 'The page answered with an error instead of a page (403, 404, 500…). If it turns programs away, this one does not go around that.' : `The page did not open: ${errorText}`);
     await Promise.race([loaded, wait(20_000)]);
     await wait(3500);
     const answer = asked.get('page');
