@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Known page</title>
+<meta name="description" content="A page where every number is known before it is read.">
+<link rel="canonical" href="https://example.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[]}</script>
+<style>
+:root { --ink: #112233; --gap: 24px }
+* { box-sizing: border-box; margin: 0 }
+body { font: 16px/1.5 Arial, sans-serif; color: var(--ink); background: #fafafa }
+header { position: sticky; top: 0; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; background: #fff; z-index: 5 }
+.hero { height: 1100px; padding: 120px 40px; background: #dde8f5 }
+h1 { font-size: 64px; line-height: 1.1; letter-spacing: -.02em; font-weight: 700; width: 800px; max-width: 100% }
+.keyed { animation: rise .8s cubic-bezier(.2, .8, .2, 1) .2s both }
+@keyframes rise { from { opacity: 0; transform: translateY(40px) } to { opacity: 1; transform: none } }
+.cta { display: inline-block; margin-top: 32px; padding: 14px 28px; border-radius: 10px; background: #b00040; color: #fff; text-decoration: none; transition: background-color .25s ease-out, transform .25s ease-out }
+.cta:hover { background: #800030; transform: translateY(-3px) }
+.cta:focus-visible { outline: 3px solid #0044ff; outline-offset: 2px }
+.spin { width: 40px; height: 40px; background: #112233; animation: spin 3s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); padding: 80px 40px }
+.card { background: #fff; border: 1px solid #ccd6e4; border-radius: 12px; padding: 24px; opacity: 0 }
+.linked { height: 1600px; padding: 40px; background: #eef }
+.parallax { width: 200px; height: 200px; background: #b00040 }
+.native { height: 500px }
+.bar { height: 20px; background: #000; animation: grow linear both; animation-timeline: view(); animation-range: entry 0% cover 50% }
+@keyframes grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+footer { height: 300px; background: #112233; color: #fff; padding: 40px }
+@media (max-width: 800px) { .cards { grid-template-columns: 1fr } h1 { font-size: 40px } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+</style>
+</head>
+<body>
+<header><strong>Known</strong><nav><a href="#a">One</a></nav></header>
+<main>
+<section class="hero"><h1 class="keyed">Every number here is known before anyone reads it</h1><a class="cta" href="#go">Press here</a><div class="spin"></div></section>
+<section class="cards"><article class="card"><h3>First</h3><p>Some words.</p></article><article class="card"><h3>Second</h3><p>Some words.</p></article><article class="card"><h3>Third</h3><p>Some words.</p></article></section>
+<section class="linked"><h2>What moves with the scroll?</h2><div class="parallax"></div></section>
+<section class="native"><div class="bar"></div></section>
+</main>
+<footer id="late"></footer>
+<script>
+// Movements that no style sheet declares, as the libraries make them: a value written on every frame.
+const tween = (el, ms, delay, ease, set) => { const s = performance.now() + delay; const f = (now) => { const x = Math.min(1, Math.max(0, (now - s) / ms)); set(el, ease(x)); if (x < 1) requestAnimationFrame(f) }; requestAnimationFrame(f) };
+tween(document.querySelector('nav'), 700, 300, (x) => 1 - (1 - x) ** 3, (el, p) => { el.style.transform = `translateX(${(1 - p) * -50}px)` });
+const cards = document.querySelectorAll('.card');
+new IntersectionObserver((all, me) => { if (!all[0].isIntersecting) return; me.disconnect();
+  cards.forEach((c, i) => tween(c, 600, i * 100, (x) => 1 - (1 - x) ** 4, (el, p) => { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 60}px)` })) }, { threshold: .5 }).observe(cards[0]);
+const box = document.querySelector('.parallax'), area = document.querySelector('.linked');
+addEventListener('scroll', () => { const p = Math.min(1, Math.max(0, (scrollY - area.offsetTop) / 800)); box.style.transform = `translateX(${p * 400}px)` });
+late.textContent = 'Written by a script';
+</script>
+</body>
+</html>
